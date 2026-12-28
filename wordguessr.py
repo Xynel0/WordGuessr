@@ -2,14 +2,23 @@
 #============================================== imports e definições iniciais ==============================================
 
 import random # usado para escolher a palavra aleatóriamente
+import os
+import time
 import func   # arquivo .py contendo as funções necessárias. Deve estar no mesmo diretório que o presente arquivo
 
 default_path = 'words.txt'  # permite recriar o arquivo de palavras com o nome correto e resetar o caminho, caso necessário
 current_path = default_path # guarda o caminho atualmente em uso. inicialmente, é o caminho padrão
 
+def s_cleaner():
+    if os.name == 'nt':
+        os.system("cls")
+    else:
+        os.system("clear")
+
 #========================================================== main ==========================================================
 
 while True:
+    s_cleaner()                         # limpa o terminal
     main_menu_return = func.main_menu() # chama o menu inicial e armazena a opção escolhida
     
     #-------------------------------------------------------- jogar --------------------------------------------------------
@@ -19,6 +28,7 @@ while True:
         # se a lista puder ser usada...
         if lista != 0:
             while True:
+                s_cleaner()
                 palavra = random.choice(lista)       # escolhe aleatóriamente uma palavra da lista
                 chances = func.dificuldade(palavra)  # define a quantidade de chances a partir da palavra e da dificuldade
                 
@@ -39,6 +49,8 @@ while True:
                 
                 #-------------------------------------------------------------------- rodada --------------------------------------------------------------------
                 while chances > 0 or zen: 
+
+                    s_cleaner()                          # limpa o terminal
                     
                     if zen:                              #
                         chances_restantes = 'infinitas'  # define o que será exibido após cada chute na quantidade de chutes restantes
@@ -72,10 +84,12 @@ while True:
                                 vitoria = False              #
 
                     if vitoria == True:                                                                                          # se a rodada foi ganha...
+                        s_cleaner()
                         if tentativas > 1:                                                                                       #
                             print(f"A palavra era {palavra}! Você ganhou!\nSó teve que tentar {tentativas} vezes! Parabéns!!")   # imprime a mensagem de vitoria adequada para a quantidade de tentativas feitas
                         elif tentativas == 1:                                                                                    #
                             print(f"A palavra era {palavra}! Você ganhou!\nSó teve que tentar uma vez! Parabéns!!")              #
+                        time.sleep(5)
                         break                                                                                                    # quebra o laço de repetição da rodada, retornando ao menu 'jogar'
                     #else implícito, pois if vitoria == True: break, então nada nesta identação seria lido.
                     
@@ -94,19 +108,24 @@ while True:
                 
                 # se as chances são menores que 1 E o modo zen NÃO está ativado, ou o programa breakou o while com chances restantes (caso de vitória)...
                 if vitoria == False: # se não houve vitória, acabaram as chances e o jogador foi derrotado
+                    s_cleaner()
                     print(f"Você perdeu!\nA palavra era {palavra}.")
+                    time.sleep(3)
                 #_________________________________________________________             fim da rodada                _____________________________________________________
                 #                                                         retorna ao menu jogar usando a mesma lista
 
         
         #se a lista não puder ser usada nas rodadas, não aciona o While True das rodadas e retorna ao menu inicial
         else:
+            s_cleaner()
             continue
 
     #-------------------------------------------------------- configurações --------------------------------------------------------
     elif main_menu_return == 2:
+        s_cleaner()
         config_return = func.config() # chama a função que imprime o menu, recebe e valida o input
-
+        s_cleaner()
+        
         if config_return == 0: # voltar ao menu inicial
             continue
 
